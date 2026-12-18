@@ -1,5 +1,13 @@
 # Windows device-service update publication
 
+Current release: Windows 0.4.2, signed sequence 6, using the existing publisher pin. The rebuilt bootstrap and fresh NSIS installer passed exact native installation/registration and normal-reboot qualification, preserving identities and WSS/database keepalives. The same bootstrap bytes previously passed actual public-feed activation/reboot qualification. See [0.4.2 artifacts, scope and expiry](windows-042-release.md).
+
+The new immutable payload/installer were pushed and deployed before the catalog. Public hashes, signed metadata and 206 ranges verify. Older pinned privileged bootstrap replacement remains refused because the current generic service provider does not fence the System-account handoff. Device-service updates and bootstrap replacement are distinct; 0.4.2 is advertised as a fresh-install preview.
+
+Current catalog expiry: **2026-12-21T00:05:45+00:00**. Signing private material remains outside the site and Git. Refresh before expiry on the trusted signing machine. Previous immutable Windows releases remain available. Existing Linux staging is not included in this publication.
+
+## Historical 0.4.1 publication and initial failures
+
 Windows 0.4.1, signed sequence 5, is published to the stable channel at `https://dl.admins.net/desktop/stable/windows-x64/release.json`. Native application and exact installer qualification precede publication. The existing device identity and acceptance-floor rules are unchanged.
 
 The immutable payload is `desktop/releases/windows-x64/aa6a4feaf663dd91c63f229db6383d00c2d398169039da44958062bc6ca0ff62/admins_net.exe` (4,306,432 bytes). Its manifest and signature share that directory. The publisher pin remains `2d8801d27e8bad633066abd2b0249edcb887de31b0c6de0d6170d4dc96886598`. No signing private key or enrollment secret is published.
